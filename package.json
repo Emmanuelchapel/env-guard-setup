@@ -1,8 +1,11 @@
 {
-  "name": "package",
-  "private": true,
-  "version": "0.0.0",
+  "name": "env-guard",
+  "private": false,
+  "version": "0.1.0",
+  "description": "A simple environment variable validation tool",
   "type": "module",
+  "exports":"./src/index.mjs",
+  "files":["src"],
   "scripts": {
     "package": "node file.js",
     "vitest": "vitest"
