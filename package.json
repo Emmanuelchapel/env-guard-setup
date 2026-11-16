@@ -2,15 +2,39 @@
   "name": "env-guard",
   "private": false,
   "version": "0.1.0",
-  "description": "A simple environment variable validation tool",
+  "description": "A lightweight Node.js package for managing environment variables",
   "type": "module",
-  "exports":"./src/index.mjs",
-  "files":["src"],
+  "main": "./src/index.mjs",
+  "exports": {
+    ".": "./src/index.mjs"
+  },
+  "files": [
+    "src",
+    "README.md",
+    "LICENSE"
+  ],
   "scripts": {
-    "package": "node file.js",
     "vitest": "vitest"
+  },
+  "keywords": [
+    "env",
+    "environment",
+    "environment-variables",
+    "validation",
+    "dotenv"
+  ],
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/YOUR_USERNAME/env-validator.git"
   },
   "devDependencies": {
     "vitest": "^5.0.5"
+  },
+  "dependencies": {
+    "dotenv": "^18.0.9"
   }
 }

@@ -16,9 +16,9 @@ const messages = {
     message: ".gitignore file created successfully."
   },
 
-  gitignoreExist:{
-     status:"success",
-     message:".gitignore file already exists."
+  gitignoreExist: {
+    status: "success",
+    message: ".gitignore file already exists."
   },
 
   envProtected: {
@@ -38,10 +38,28 @@ const messages = {
     action: "Check file permissions and try again."
   },
 
-  fileconfigError:{
-     status: "error",
-     message: "The configured files should not be more than two files.",
+  fileconfigError: {
+    status: "error",
+    message: "The configured files should not be more than two files.",
+  },
+  validationError: {
+
+    missingVariable: (array = []) => {
+      const message = array.map((variable) => {
+        return `Missing: ${variable}`;
+      }).join("\n");
+
+      return {
+
+        status: "Failed",
+        message: message,
+        action: "Please check the .env file and add the missing variables a value.."
+      }
+    },
+
+
   }
+
 };
 
 export default messages;

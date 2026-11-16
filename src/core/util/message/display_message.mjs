@@ -1,15 +1,28 @@
-const display_message = ({ title, details, actions}) => {
-    console.log(title);
+const statusIcons = {
+    success: '✓',
+    info: 'ℹ',
+    warning: '⚠',
+    error: '✗',
+    failed: '✗',
+};
 
-    console.log("\nDetails:");
-    details.forEach(detail => {
-        console.log(` ✓ ${detail.message}`);
-    });
+const getStatusIcon = (status) => statusIcons[status?.toLowerCase()] ?? '•';
 
-    console.log("\nAction:");
-    actions.forEach(action => {
-        console.log(`→ ${action}`);
-    });
-}
+const display_message = ({ title, status, details = [], actions = [] }) => {
+    const lines = [`${getStatusIcon(status)} ${title}`, '', '─'.repeat(40)];
 
-export default display_message
+    for (const detail of details) {
+        const icon = getStatusIcon(detail?.status);
+        const messageLines = `${detail?.message ?? ''}`.split('\n');
+        lines.push(...messageLines.map((message) => `  ${icon} ${message}`));
+    }
+
+    if (actions.length > 0) {
+        lines.push('', 'Next steps:');
+        lines.push(...actions.map((action) => `  → ${action}`));
+    }
+
+    console.log(lines.join('\n'));
+};
+
+export default display_message;
