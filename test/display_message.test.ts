@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import display_message from '../src/core/util/message/display_message.mjs';
+import display_message from '../src/core/util/message/display_message.js';
 
 afterEach(() => {
   vi.restoreAllMocks();
