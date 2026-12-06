@@ -1,5 +1,5 @@
 {
-  "name": "env-guard",
+  "name": "env-guard-setup",
   "private": false,
   "version": "0.1.0",
   "description": "A lightweight Node.js package for managing environment variables",
@@ -38,7 +38,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/YOUR_USERNAME/env-validator.git"
+    "url": "https://github.com/Emmanuelchapel/env-guard-setup.git"
   },
   "devDependencies": {
     "@types/node": "^26.6.11",
